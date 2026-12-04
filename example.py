@@ -11,9 +11,23 @@ df = pd.DataFrame(data)
 x = df[["maths", "c++ programming"]]
 kmeans = KMeans(n_clusters=2, random_state=42, n_init=10)
 df['cluster'] = kmeans.fit_predict(x)
+print(df)
 y_pred = kmeans.predict(x)
-plt.scatter(x.iloc[:, 0], x.iloc[:, 1], c=y_pred, cmap='viridis')
+plt.scatter(
+    x['maths'], 
+    x['c++ programming'],
+ c=df['cluster'], 
+s=100
+)
+plt.scatter(
+    kmeans.cluster_centers_[:, 0],
+    kmeans.cluster_centers_[:, 1],
+    marker='X',
+    s=250,
+    label='Centroids',
+)
 plt.xlabel('Maths')
 plt.ylabel('C++ Programming')
-plt.title('K-Means Clustering')
+plt.title('K-Means Clustering of Students Based on Maths and C++ Programming Scores')
+plt.legend()
 plt.show()
